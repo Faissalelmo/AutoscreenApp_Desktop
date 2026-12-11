@@ -186,6 +186,8 @@ Organizations managing web content face critical challenges:
 
 ---
 ## 🏗️ Project Structure
+
+> The structure of the client's code, which is private: these files are not in this repository.
 ```
 WebCapture Pro/
 ├── 📄 README.md                          # Project documentation
@@ -513,6 +515,14 @@ WebCapture Pro (New Way):
 ├─ Memory: 220MB (efficient)
 └─ Success Rate: 99.5% ✅
 ```
+
+---
+
+## ⚖️ Limits
+
+- **One benchmark of 500 URLs**, on one machine (i7-8700K, 16 GB RAM). All the speed figures come from that machine.
+- **Content detection was tuned for Moroccan news sites** (50+ configured domains). The 99.2% figure is for those sites; a new site needs its selectors checked.
+- **The code is private**, so the numbers on this page cannot be re-run from this repository; the pictures in `Results/` show real captures.
 
 ---
 
