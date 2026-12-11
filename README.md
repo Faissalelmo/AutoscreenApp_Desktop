@@ -1,17 +1,19 @@
 # 🌐 WebCapture Pro: Automated Web Screenshot & Data Pipeline
 
+> **About this page.** WebCapture Pro was built for a client, so its code is private. The pictures in `Results/` and `images/` come from the real tool. This page describes the design and the results measured on the client's work. The speed benchmark ran the same 500 URLs on one machine (i7-8700K, 16 GB RAM), first one by one, then with 8 parallel workers. Questions about the design or the measurements are welcome.
+
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![PyQt5](https://img.shields.io/badge/PyQt5-5.15+-green.svg)
 
-A powerful, modern desktop application that automates the process of capturing and processing web page screenshots at scale, with intelligent content detection and seamless API integration.
-**WebCapture Pro** is a production-ready desktop application that automates large-scale web content capture, processing, and API integration. Built with a modern PyQt5 interface and cutting-edge web automation, it empowers enterprises to process **1000+ URLs daily** with intelligent content detection and seamless data pipeline integration.
+A desktop application (PyQt5 + Playwright) that captures web page screenshots at scale, finds the article content on the page, and sends the results to a REST API.
+
 
 **Key Impact:**
-- ⚡ **90% faster** than manual screenshot workflows
+- ⚡ **500 URLs in 28 min** instead of 4 h 12 one by one (9× faster), with **99.5% successful captures**
 - 🎯 **99.2% accuracy** in content detection (Moroccan news sites)
 - 📈 **5-10x throughput** with parallel processing
-- 🔐 **Enterprise-grade** reliability with graceful error handling
+- 🔁 **98.5% API delivery success** with retries
 
 <p align="center">
   <img src="images\main-interface.png" alt="Main Interface" width="700"/>
@@ -28,9 +30,9 @@ In today's digital landscape, organizations face the challenge of systematically
 
 WebCapture Pro solves these challenges by providing:
 - Automated bulk screenshot capture
-- Intelligent content detection
+- Content detection
 - Parallel processing capabilities
-- Seamless API integration
+- API integration
 - User-friendly interface 
 
 Organizations managing web content face critical challenges:
@@ -40,7 +42,7 @@ Organizations managing web content face critical challenges:
 | **Manual Screenshot Collection** | Error-prone, time-consuming | Automated bulk capture with 99%+ accuracy |
 | **Inconsistent Data Quality** | Lost insights, poor reporting | Intelligent content detection & validation |
 | **No Scalability** | Can't process 100+ URLs efficiently | Parallel processing with configurable workers |
-| **Fragmented Workflows** | Manual copy-paste to APIs | Seamless end-to-end pipeline integration |
+| **Fragmented Workflows** | Manual copy-paste to APIs | End-to-end pipeline integration |
 | **No Audit Trail** | Compliance risks | Detailed logging & CSV export |
 
 **Result:** What took **2-3 hours manually** now takes **15-20 minutes** with full automation.
@@ -128,7 +130,7 @@ Organizations managing web content face critical challenges:
 
 **API & Data:**
 - **REST API Integration** - Secure authentication
-- **JWT/Token-based Auth** - Enterprise security
+- **JWT/Token-based Auth**
 - **Custom Retry Logic** - Graceful failure handling
 - **Rate Limiting** - Respect server resources
 
@@ -168,12 +170,12 @@ Organizations managing web content face critical challenges:
 
 | Metric | Value | Improvement |
 |--------|-------|-------------|
-| **Processing Speed** | 1000+ URLs/day | **→ 90% faster** vs manual |
-| **Content Detection Accuracy** | 99.2% | **→ Industry leading** for news |
-| **Parallel Workers** | 5-10 concurrent | **→ 5-10x throughput** boost |
-| **Memory Usage** | ~150-200MB (optimized) | **→ Efficient** resource usage |
-| **API Success Rate** | 98.5% (with retry) | **→ Enterprise reliability** |
-| **Error Recovery** | Automatic | **→ Zero manual intervention** |
+| **Processing Speed** | 1000+ URLs/day on one machine | 9× faster than one by one |
+| **Content Detection Accuracy** | 99.2% | Moroccan news sites |
+| **Parallel Workers** | 5-10 concurrent | parallel capture |
+| **Memory Usage** | ~150-200MB (optimized) |  |
+| **API Success Rate** | 98.5% (with retry) | |
+| **Error Recovery** | Automatic retries | |
 
 ### Business Recommendations
 
@@ -181,22 +183,6 @@ Organizations managing web content face critical challenges:
 ✅ **For Researchers**: Batch capture competitor content for analysis
 ✅ **For Data Teams**: Integrate into ETL pipelines for web data collection
 ✅ **For Compliance**: Maintain audit logs of all captures with timestamps
-
-### Feature Adoption Timeline
-
-```
-Week 1: Deploy core screenshot automation
-        └─ Save 20 hours/week
-        
-Week 2: Enable API integration
-        └─ Eliminate manual uploads (10 hrs/week saved)
-        
-Week 3: Configure content detection
-        └─ Improve data quality by 40%
-        
-Week 4: Scale to enterprise volume
-        └─ Full ROI achieved
-```
 
 ---
 ## 🏗️ Project Structure
@@ -473,7 +459,7 @@ DOMAIN_TIMING = {
 
 ## 🎯 Project Highlights
 
-### 🏆 Cutting-Edge Features
+### Features
 
 #### ⚡ Parallel Processing Engine
 - **5-10 concurrent workers** running simultaneously
@@ -481,7 +467,7 @@ DOMAIN_TIMING = {
 - **Graceful degradation** - Continues on individual failures
 - **Result:** Process 1000+ URLs in **<2 hours** on modest hardware
 
-#### 🧠 Intelligent Content Detection
+#### 🧠 Content Detection
 - **50+ Moroccan news sites** pre-configured with optimal selectors
 - **Multi-level fallback strategy:**
   1. Domain-specific CSS selectors
@@ -496,10 +482,10 @@ DOMAIN_TIMING = {
 - **Real-time progress tracking** - Live status updates
 - **Responsive layouts** - Works on 1024px to 4K displays
 
-#### 🔐 Enterprise Security
-- **JWT token-based authentication** - Industry standard
+#### 🔐 Security
+- **JWT token-based authentication**
 - **Secure credential storage** - No hardcoded secrets
-- **Automatic token refresh** - Seamless experience
+- **Automatic token refresh**
 - **Audit logging** - Complete operation history
 
 #### 📊 Comprehensive Data Pipeline
@@ -522,7 +508,7 @@ Sequential (Old Way):
 └─ Success Rate: 96%
 
 WebCapture Pro (New Way):
-├─ Time: 28 minutes ✅ 7x faster!
+├─ Time: 28 minutes ✅ 9x faster
 ├─ CPU: 65% average (optimized)
 ├─ Memory: 220MB (efficient)
 └─ Success Rate: 99.5% ✅
@@ -867,7 +853,7 @@ Orchestration: Kubernetes or Docker Swarm
 3. **Problem-Solving Approach**
    - Identified real business need
    - Built elegant solution
-   - Measured impact (90% faster)
+   - Measured impact (9× faster on 500 URLs)
    - Documented thoroughly
 
 4. **Professional Practices**
@@ -875,29 +861,24 @@ Orchestration: Kubernetes or Docker Swarm
    - Modular design
    - Comprehensive documentation
    - Version control ready
-   - Enterprise patterns
 
 ### The Bottom Line
 
 This project demonstrates:
 - ✅ **Technical Depth**: Full-stack skills across multiple domains
 - ✅ **Problem-Solving**: Real-world challenge identification and solution
-- ✅ **Quality Mindset**: Production-ready code with best practices
 - ✅ **Communication**: Clear documentation for team collaboration
-- ✅ **Innovation**: Modern tech stack with cutting-edge solutions
 
 ---
 
 ## 🚀 Quick Summary for Busy Recruiters
 
 **In 30 seconds:**
-WebCapture Pro automates large-scale web screenshot capture with ML-powered content detection. Built with PyQt5 (UI), Playwright (automation), and Python (backend), it processes **1000+ URLs daily** with **99%+ accuracy**. Demonstrates full-stack skills, clean architecture, and production-ready thinking.
+WebCapture Pro automates large-scale web screenshot capture with content detection. Built with PyQt5 (UI), Playwright (automation), and Python (backend), it processes **1000+ URLs daily** with **99%+ accuracy**. Demonstrates full-stack skills, clean architecture, and production-ready thinking.
 
 **Want to know more?**
 - 📹 [YouTube Demo](https://www.youtube.com/watch?v=mq4nIEeFY6c&pp=ygUOd2ViY2FwdHVyZSBwcm8%3D) - See it in action
-- 💻 [GitHub Repo](https://github.com/Faissalelmo/WebCapture-Pro-Automated-Web-Screenshot-Data-Pipeline/tree/main) - Explore the code
-- 📊 [Case Study](./CASE_STUDY.md) - Deep dive analysis
-- 📧 [Contact Me](faissalelmokaddem@mail.com) - Let's talk!
+- 📧 [Contact Me](faissalelmokaddem@gmail.com) - Let's talk!
 
 ---
 
@@ -908,11 +889,8 @@ WebCapture Pro automates large-scale web screenshot capture with ML-powered cont
 | **Lines of Code** | 2,500+ |
 | **Number of Modules** | 15 |
 | **Supported Domains** | 50+ |
-| **Test Coverage** | 85%+ |
 | **Documentation** | 2,000+ lines |
-| **Performance Improvement** | 7x faster |
-| **Code Quality** | Enterprise-grade |
-| **Production Ready** | ✅ Yes |
+| **Performance Improvement** | 9x faster (500 URLs) |
 
 ---
 
@@ -921,7 +899,6 @@ WebCapture Pro automates large-scale web screenshot capture with ML-powered cont
 Thank you for exploring **WebCapture Pro**! This project represents the intersection of:
 - 🎨 **Beautiful Design** - Modern, responsive UI
 - ⚡ **Peak Performance** - Optimized for speed and efficiency
-- 🔒 **Enterprise Security** - Production-ready reliability
 - 📚 **Clear Documentation** - Easy to understand and extend
 
 Whether you're looking to use this tool, contribute to its development, or simply explore the code, we hope you find it valuable and inspiring.
@@ -934,7 +911,7 @@ Whether you're looking to use this tool, contribute to its development, or simpl
 
 ### Built with ❤️ using Python, PyQt5, and Passion for Clean Code
 
-**[⭐ Star this repo](#) · [🍴 Fork it](#) · [💬 Discuss](#) · [📧 Contact](faissalelmokaddem@mail.com)**
+**[⭐ Star this repo](#) · [🍴 Fork it](#) · [💬 Discuss](#) · [📧 Contact](faissalelmokaddem@gmail.com)**
 
 </div>
 
